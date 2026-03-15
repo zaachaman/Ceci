@@ -21,6 +21,7 @@
             padding: 0;
             line-height: 1.8;
             overflow-x: hidden;
+            transition: background-color 2s ease, filter 2s ease;
         }
 
         .container {
@@ -63,15 +64,12 @@
             margin-bottom: 60px;
             opacity: 0;
             transition: all 1.5s ease-out;
+            transform: translateY(40px);
         }
 
         .section.visible {
             opacity: 1;
             transform: translateY(0);
-        }
-
-        .section:not(.visible) {
-            transform: translateY(40px);
         }
 
         p {
@@ -84,19 +82,53 @@
             font-style: italic;
         }
 
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 40px;
+        }
+
+        button {
+            background: none;
+            padding: 15px 30px;
+            font-family: 'Playfair Display', serif;
+            cursor: pointer;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            transition: 0.3s;
+        }
+
+        .btn-si {
+            border: 2px solid var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        .btn-si:hover {
+            background-color: var(--accent-color);
+            color: white;
+        }
+
+        .btn-no {
+            border: 1px solid #ccc;
+            color: #999;
+        }
+
         footer {
             text-align: center;
             padding: 100px 20px;
             font-family: 'Playfair Display', serif;
             font-style: italic;
             color: var(--accent-color);
+            font-size: 0.8rem;
+            opacity: 0.6;
         }
 
         @keyframes fadeIn {
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Efecto de papel */
         body::before {
             content: "";
             position: fixed;
@@ -142,52 +174,27 @@
             <p>No busco fuegos fatuos ni encuentros de una sola noche. Anhelo una complicidad que se traduzca en risas genuinas, en esa compañía que se siente como llegar a casa, con la mirada puesta en una <span class="highlight">historia de largo aliento</span> que florezca cuando el tiempo termine de ordenarse.</p>
         </div>
 
-        <footer>
-            <p>Si este paisaje te resulta habitable,<br>aquí estaré para redescubrir quiénes somos.</p>
-        </div>
-    </div>
-
-    <script>
-        const observerOptions = {
-            threshold: 0.1
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.section').forEach(section => {
-            observer.observe(section);
-        });
-    </script>
-    <div class="section" style="text-align: center; margin-top: 100px;">
-            <p class="highlight" style="font-size: 1.5rem; margin-bottom: 40px;">¿Deseas que nuestros caminos se crucen en este mapa?</p>
+        <div class="section" style="text-align: center; margin-top: 100px;">
+            <p class="highlight" style="font-size: 1.5rem;">¿Deseas que nuestros caminos se crucen en este mapa?</p>
             
-            <div style="display: flex; justify-content: center; gap: 20px; flex-wrap: wrap;">
-                <button onclick="responder('si')" style="background: none; border: 2px solid var(--accent-color); color: var(--accent-color); padding: 15px 30px; font-family: 'Playfair Display', serif; cursor: pointer; font-size: 1.1rem; border-radius: 50px; transition: 0.3s;">
-                    Caminar juntos
-                </button>
-                <button onclick="responder('no')" style="background: none; border: 1px solid #ccc; color: #999; padding: 15px 30px; font-family: 'Playfair Display', serif; cursor: pointer; font-size: 1.1rem; border-radius: 50px; transition: 0.3s;">
-                    Seguir caminos separados
-                </button>
+            <div class="btn-container" id="botones-decision">
+                <button class="btn-si" onclick="responder('si')">Caminar juntos</button>
+                <button class="btn-no" onclick="responder('no')">Seguir caminos separados</button>
             </div>
 
             <div id="mensaje-final" style="margin-top: 50px; display: none; padding: 30px; border-top: 1px solid var(--accent-color); animation: fadeIn 2s forwards;">
-                <p id="texto-final" style="font-style: italic; font-size: 1.3rem; color: var(--accent-color);"></p>
+                <p id="texto-final" style="font-style: italic; font-size: 1.3rem; color: var(--accent-color); text-align: center;"></p>
             </div>
         </div>
 
         <footer>
-            <p style="font-size: 0.8rem; opacity: 0.6;">Escrito entre las sombras y las luces del tiempo.</p>
+            <p>Si este paisaje te resulta habitable, aquí estaré para redescubrir quiénes somos.</p>
+            <p>Escrito entre las sombras y las luces del tiempo.</p>
         </footer>
     </div>
 
     <script>
-        // Animación de aparición al hacer scroll
+        // Un solo observador para todas las secciones
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
                 if (entry.isIntersecting) {
@@ -200,24 +207,22 @@
             observer.observe(section);
         });
 
-        // Función para manejar la respuesta de Ceci
+        // Función de respuesta única
         function responder(opcion) {
             const contenedor = document.getElementById('mensaje-final');
             const texto = document.getElementById('texto-final');
+            const botones = document.getElementById('botones-decision');
             
+            botones.style.display = 'none';
             contenedor.style.display = 'block';
             
             if (opcion === 'si') {
                 texto.innerHTML = "Entonces que así sea. Deja que el azar descanse y que nuestras palabras comiencen a dibujar el primer trazo de este nuevo mapa. Escríbeme cuando estés lista.";
-                // Aquí podrías incluso hacer que se lance confeti o cambie el color de fondo a uno más cálido
                 document.body.style.backgroundColor = "#fff5e6";
             } else {
-                texto.innerHTML = "Entiendo. Guardaremos este encuentro como una página hermosa que el viento decidió no pasar. Te deseo que tu camino siempre esté lleno de luz y horizontes despejados.";
-                document.body.style.filter = "grayscale(0.5)";
+                texto.innerHTML = "Entiendo. Guardaremos este encuentro como una página hermosa que el viento decidió no pasar. Te deseo que tu camino siempre esté lleno de luz.";
+                document.body.style.filter = "grayscale(0.8) sepia(0.2)";
             }
-
-            // Opcional: Ocultar los botones después de elegir
-            event.target.parentElement.style.display = 'none';
         }
     </script>
 </body>
