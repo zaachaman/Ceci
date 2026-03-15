@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crónica de un Retorno - Para Ceci</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fdfaf6;
+            --text-color: #2c2c2c;
+            --accent-color: #a67c52;
+            --sepia-filter: sepia(0.2);
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Lora', serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 80px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeIn 2s forwards;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--accent-color);
+            font-style: italic;
+            font-weight: 400;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--accent-color);
+            margin: 20px auto;
+        }
+
+        .illustration {
+            text-align: center;
+            font-size: 3rem;
+            margin: 40px 0;
+            filter: var(--sepia-filter);
+        }
+
+        .section {
+            margin-bottom: 60px;
+            opacity: 0;
+            transition: all 1.5s ease-out;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section:not(.visible) {
+            transform: translateY(40px);
+        }
+
+        p {
+            font-size: 1.2rem;
+            text-align: justify;
+        }
+
+        .highlight {
+            color: var(--accent-color);
+            font-style: italic;
+        }
+
+        footer {
+            text-align: center;
+            padding: 100px 20px;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            color: var(--accent-color);
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Efecto de papel */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            pointer-events: none;
+            z-index: 10;
+            opacity: 0.4;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>El Mapa de los Reinos Distantes</h1>
+            <div class="divider"></div>
+            <p style="text-align: center; font-size: 0.9rem; letter-spacing: 2px; text-transform: uppercase;">Una carta para Ceci</p>
+        </header>
+
+        <div class="illustration">📜</div>
+
+        <div class="section">
+            <p>Ceci,</p>
+            <p>Diez años son un océano de silencios que hoy, por un azar del destino, se cruza con un puente de palabras. Te escribo desde una <span class="highlight">isla de calma</span> que he habitado durante más de un lustro; una soltería que no es vacío, sino un jardín que he cultivado a solas, esperando el momento justo para abrir de nuevo sus puertas.</p>
+        </div>
+
+        <div class="illustration">☀️</div>
+
+        <div class="section">
+            <p>Debes saber que mi vida está custodiada por <span class="highlight">dos pequeños soles</span>, dos hijos que, aunque no duermen bajo mi mismo techo, habitan cada rincón de mi memoria y le dan sentido a mi gravedad. Son mis raíces en otros huertos, presencias constantes que laten a la distancia.</p>
+        </div>
+
+        <div class="illustration">🌿</div>
+
+        <div class="section">
+            <p>En mis dominios no hay carruajes de hierro ni motores ruidosos; mi andar es el de un caminante que prefiere el pulso de la tierra y la verdad de los trayectos compartidos a paso lento. Hoy, mi cielo todavía conserva algunas <span class="highlight">nubes de deudas</span> que se baten en retirada, sombras que pronto se disolverán para dejar paso a un horizonte más limpio.</p>
+        </div>
+
+        <div class="illustration">🕰️</div>
+
+        <div class="section">
+            <p>No busco fuegos fatuos ni encuentros de una sola noche. Anhelo una complicidad que se traduzca en risas genuinas, en esa compañía que se siente como llegar a casa, con la mirada puesta en una <span class="highlight">historia de largo aliento</span> que florezca cuando el tiempo termine de ordenarse.</p>
+        </div>
+
+        <footer>
+            <p>Si este paisaje te resulta habitable,<br>aquí estaré para redescubrir quiénes somos.</p>
+        </div>
+    </div>
+
+    <script>
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
